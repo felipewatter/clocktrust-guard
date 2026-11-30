@@ -38,7 +38,7 @@ jobs:
         run: |
           python scripts/package.py --out dist/first
           python scripts/package.py --out dist/second
-          python -c "from pathlib import Path; a=Path('dist/first/clocktrust-guard-v1.0.0.zip').read_bytes(); b=Path('dist/second/clocktrust-guard-v1.0.0.zip').read_bytes(); assert a==b"
+          python -c "from pathlib import Path; a=Path('dist/first/clocktrust-guard-v1.0.1.zip').read_bytes(); b=Path('dist/second/clocktrust-guard-v1.0.1.zip').read_bytes(); assert a==b"
   release:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -61,7 +61,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tag=v1.0.0
+          tag=v1.0.1
           python scripts/package.py --out dist
           if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
             existing=$(gh api "repos/$REPO/commits/$tag" --jq .sha)
@@ -76,4 +76,5 @@ jobs:
           if existing=$(gh api "repos/$REPO/commits/$tag" --jq .sha 2>/dev/null); then
             test "$existing" = "$COMMIT"
           fi
-          gh release create "$tag" dist/clocktrust-guard-v1.0.0.zip dist/SHA256SUMS.txt --repo "$REPO" --target "$COMMIT" --title "ClockTrust Guard $tag" --notes-file RELEASE_NOTES.md
+          test "$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)" = "$COMMIT"
+          gh release create "$tag" dist/clocktrust-guard-v1.0.1.zip dist/SHA256SUMS.txt --repo "$REPO" --target "$COMMIT" --title "ClockTrust Guard $tag" --notes-file RELEASE_NOTES.md

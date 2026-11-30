@@ -9,7 +9,7 @@
 
 [English](README.en.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Contrato JSON](docs/SCHEMA.md) · [Regras](docs/RULES.md) · [Modelo de ameaças](docs/THREAT_MODEL.md) · [Runbook](docs/OPERATIONS.md)
 
-Autor: [Felipe Silva](https://github.com/felipewatter) · Versão 1.0.0
+Autor: [Felipe Silva](https://github.com/felipewatter) · Versão 1.0.1
 
 ## 1. O problema
 

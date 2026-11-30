@@ -1,3 +1,3 @@
-# ClockTrust Guard v1.0.0
+# ClockTrust Guard v1.0.1
 
-Initial public release of the offline time security and regression auditor. Includes 22 rules, deterministic interval quorum, policy-controlled source identity/authentication requirements, topology checks, JSON/SARIF, synthetic scenarios and technical documentation. Python 3.11+. No runtime dependencies. This release must only be created after the full CI matrix succeeds. ZIP and SHA-256 are generated from the tested commit. The software does not verify NTS packets, adjust clocks or prove UTC accuracy.
+Versão de manutenção: atualização das Actions de checkout e setup-python e do intervalo de setuptools, sem alterações no modelo de auditoria temporal. A versão do pacote e do ZIP está sincronizada. O release depende de toda a matriz Python 3.11–3.13 em Linux, Windows e macOS e inclui ZIP determinístico e SHA-256. Tags existentes permanecem imutáveis.
