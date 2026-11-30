@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "max_snapshot_age_s": 120,
+  "sources": [
+    {
+      "id": "ntp-a",
+      "group": "provider-a"
+    },
+    {
+      "id": "ntp-b",
+      "group": "provider-b"
+    },
+    {
+      "id": "ntp-c",
+      "group": "provider-c"
+    },
+    {
+      "id": "ntp-a2",
+      "group": "provider-a"
+    },
+    {
+      "id": "internal-a",
+      "group": "internal",
+      "upstream_host": "core-01"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "core-01",
+      "allowed": [
+        "ntp-a",
+        "ntp-b",
+        "ntp-c",
+        "ntp-a2"
+      ],
+      "require_nts": true,
+      "min_groups": 2,
+      "max_error_us": 5000,
+      "max_source_uncertainty_us": 2000,
+      "max_age_s": 90,
+      "max_holdover_s": 180,
+      "max_stratum": 5
+    },
+    {
+      "id": "app-01",
+      "allowed": [
+        "internal-a",
+        "ntp-b",
+        "ntp-c"
+      ],
+      "require_nts": true,
+      "min_groups": 2,
+      "max_error_us": 5000,
+      "max_source_uncertainty_us": 2000,
+      "max_age_s": 90,
+      "max_holdover_s": 180,
+      "max_stratum": 5
+    }
+  ]
+}

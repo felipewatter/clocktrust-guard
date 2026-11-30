@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "observed_at": "2026-01-01T12:01:00Z",
+  "hosts": [
+    {
+      "id": "core-01",
+      "synchronized": true,
+      "leap": "normal",
+      "system_offset_us": 100,
+      "root_delay_us": 100,
+      "root_dispersion_us": 10000,
+      "holdover_s": 1,
+      "sources": [
+        {
+          "id": "ntp-a",
+          "selected": true,
+          "reachable": true,
+          "authentication": "none",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 10,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        },
+        {
+          "id": "ntp-b",
+          "selected": false,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 20000,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        },
+        {
+          "id": "ntp-c",
+          "selected": false,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": -20000,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        },
+        {
+          "id": "ntp-a2",
+          "selected": false,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 12,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        }
+      ]
+    },
+    {
+      "id": "app-01",
+      "synchronized": true,
+      "leap": "normal",
+      "system_offset_us": 100,
+      "root_delay_us": 100,
+      "root_dispersion_us": 50,
+      "holdover_s": 1,
+      "sources": [
+        {
+          "id": "internal-a",
+          "selected": true,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 5,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        },
+        {
+          "id": "ntp-b",
+          "selected": false,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 15,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        },
+        {
+          "id": "ntp-c",
+          "selected": false,
+          "reachable": true,
+          "authentication": "nts",
+          "leap": "normal",
+          "stratum": 2,
+          "offset_us": 20,
+          "delay_us": 100,
+          "dispersion_us": 50,
+          "age_s": 3
+        }
+      ]
+    }
+  ]
+}
